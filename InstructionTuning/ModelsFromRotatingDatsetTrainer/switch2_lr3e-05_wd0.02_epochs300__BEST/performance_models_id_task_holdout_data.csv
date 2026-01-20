@@ -1,0 +1,7 @@
+MODEL,roc_auc_weighted,acc,logloss
+model_init,0.8604,0.7646,0.4667
+model_final,0.8652,0.781,0.4973
+best_point_id,0.8552,0.7771,0.5142
+best_point_ood,0.8584,0.7704,0.5061
+best_rolling_id,0.8601,0.7778,0.497
+best_rolling_ood,0.8584,0.7704,0.5061

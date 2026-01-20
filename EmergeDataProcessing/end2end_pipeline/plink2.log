@@ -1,0 +1,13 @@
+PLINK v2.0.0-a.6.28LM 64-bit Intel (23 Nov 2025)
+Options in effect:
+  --pfile /lustre/isaac24/scratch/adas23/dbGapData/Emerge//t2d_all_20251215-233512/chr22/step_pgen/chr22_t2d vzs
+  --pheno /lustre/isaac24/scratch/adas23/dbGapData/Emerge//t2d_all_20251215-233512/shared/pheno.txt
+
+Hostname: ber1432
+Working directory: /lustre/isaac24/scratch/adas23/dbGapData/Emerge/EmergeTry3/python_files/end2end_pipeline
+Start time: Mon Dec 15 23:40:08 2025
+
+Warning: No output requested.  (Did you forget --make-bed/--make-[b]pgen?)
+Exiting.
+
+End time: Mon Dec 15 23:40:08 2025
