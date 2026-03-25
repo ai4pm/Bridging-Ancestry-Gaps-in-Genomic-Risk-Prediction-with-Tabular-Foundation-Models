@@ -397,15 +397,15 @@ if __name__ == "__main__":
     cluster_sd_mult_candidates = [0.004, 0.002, 0.006, 0.01]##  cluster width as fraction of L_scale1 
     N_candidates = [20, 30, 40, 45]### num snps
     num_clusters_candidates = [2, 3, 4, 5, 6]## num clusters
-
+    data_dir="/lustre/isaac24/scratch/adas23/CodeISMB2026/TaskGeneration/InstructionTuneData/" ##GIVE FULL PATH TO WHERE YOU WANT DATA
     df_train, df_test = generate_clustered_gp_payloads_train_test(
         L_scale1_range=(0.75, 2),  
-        num_training=5,
-        num_testing=7,
-        data_dir="InstructionTuneDatas/",
+        num_training=8,
+        num_testing=3,
+        data_dir=data_dir,
         sim_cfg_base=sim_cfg_base,
-        train_manifest_csv="InstructionTuneData/train_manifest.csv",
-        test_manifest_csv="InstructionTuneData/test_manifest.csv",
+        train_manifest_csv= data_dir + "/train_manifest.csv",
+        test_manifest_csv= data_dir + "/test_manifest.csv",
         valid_set_ratio_list=[0.2, 0.25, 0.15],
         trainval_fraction_list=[0.7, 0.8, 0.9],
         M_list=[1200, 1400, 1600],
@@ -419,4 +419,4 @@ if __name__ == "__main__":
         allow_pair_reuse=True,
     )
 
-    print("Train rows:", len(df_train), "Test rows:", len(df_test))                                              
+    print("Train rows:", len(df_train), "Test rows:", len(df_test))

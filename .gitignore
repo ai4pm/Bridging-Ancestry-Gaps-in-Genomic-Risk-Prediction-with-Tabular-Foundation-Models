@@ -1,1 +1,5 @@
 *.tar.xz
+InstructionTuneData/
+ismb26_ver_env/
+*.json
+*zonodo.sh

@@ -227,6 +227,10 @@ class RotatingDatasetTrainer:
                 X_train, y_train, X_val, y_val, X_test, y_test = _load_payload(cur_path)
                 print(f'----- Switching rank {self.rank}, new training data shape {X_train.shape}, labels {y_train.shape}')
 
+                # Recompute batch_size for the new dataset (may have fewer samples)
+                config["finetuning"]["batch_size"] = int(
+                    min(config["n_inference_context_samples"], len(y_train), 1100)
+                )
                 dataloader, _ds = _build_finetune_loader_for_dataset(
                     classifier,
                     X_train, y_train, X_val, y_val,
@@ -464,7 +468,7 @@ if __name__ == "__main__":
     Run on single GPU:  python rotating_trainer_hpo.py
     Run on multi-GPU:   torchrun --nproc_per_node=NUM_GPUS rotating_trainer_hpo.py
     """
-    base_dir = "/nfs/home/adas23/projects/MakeGPBasedDatsest/saved_models"
+    base_dir = "."
     # where all trials go:
     main_run_dir = os.path.join(base_dir, f"ModelsFromRotatingDatsetTrainer")
     Path(main_run_dir).mkdir(parents=True, exist_ok=True)
@@ -476,7 +480,7 @@ if __name__ == "__main__":
         "n_inference_context_samples": 10000,
     }
     config["finetuning"] = {
-        "epochs": 300,
+        "epochs": 12,
         "learning_rate": 2e-5,     # default; overridden during HPO
         "weight_decay": 5e-2,      # default; overridden during HPO
         "meta_batch_size": 1,
@@ -496,8 +500,8 @@ if __name__ == "__main__":
     print(f"There are {len(train_df)} training datasets and {len(test_df)} test datasets available.")
 
     # Rolling windows & loss smoothing
-    Roll_roc = 5
-    ROLL_N   = 20
+    Roll_roc = 2
+    ROLL_N   = 2
     n_eval_datasets = -1  # evaluate all
 
     # Build trainer
@@ -515,9 +519,9 @@ if __name__ == "__main__":
 
     # every search-space entry must be a finite list of candidate values.
     search_space = {
-        "num_epochs_before_switch": [2,4],
-        "learning_rate": [3e-5, 1e-5, 4e-6],
-        "weight_decay": [8e-2,2e-2, 1e-2, 1e-1],
+        "num_epochs_before_switch": [2],
+        "learning_rate": [3e-5,  4e-6],
+        "weight_decay": [8e-2, 1e-1],
     }
 
     # Strategy can be "grid" (all combos) or "random" (sampled)
@@ -529,7 +533,6 @@ if __name__ == "__main__":
         rng_seed=2025,
     )
     hpo_summary = tuner.run()
-
     if _is_rank0():
         print("\n=== HPO Summary ===")
         print(json.dumps({
